@@ -9,7 +9,8 @@ INFO_PLIST=$(CONTENTS_DIR)/Info.plist
 ICON_FILE=$(RESOURCES_DIR)/AppIcon.icns
 
 SWIFT_SOURCES=$(shell find Sources -name '*.swift')
-SWIFT_FLAGS=-O -sdk $(shell xcrun --sdk macosx --show-sdk-path) -framework AppKit -framework Cocoa -framework IOKit
+SWIFT_FLAGS=-O -sdk $(shell xcrun --sdk macosx --show-sdk-path) -framework AppKit -framework Cocoa -framework IOKit -framework ApplicationServices
+PLISTBUDDY=/usr/libexec/PlistBuddy
 
 all: app
 
@@ -24,8 +25,9 @@ $(APP_DIR)/Contents/MacOS/$(APP_NAME): $(SWIFT_SOURCES) $(INFO_PLIST) $(ICON_FIL
 $(INFO_PLIST): Info.plist
 	mkdir -p $(CONTENTS_DIR)
 	cp Info.plist $(INFO_PLIST)
-	sed -i '' "s/\${APP_NAME}/$(APP_NAME)/g" $(INFO_PLIST)
-	sed -i '' "s/\${BUNDLE_ID}/$(BUNDLE_ID)/g" $(INFO_PLIST)
+	$(PLISTBUDDY) -c "Set :CFBundleExecutable $(APP_NAME)" $(INFO_PLIST)
+	$(PLISTBUDDY) -c "Set :CFBundleIdentifier $(BUNDLE_ID)" $(INFO_PLIST)
+	$(PLISTBUDDY) -c "Set :CFBundleName $(APP_NAME)" $(INFO_PLIST)
 
 $(ICON_FILE): Assets/AppIcon.icns
 	mkdir -p $(RESOURCES_DIR)
