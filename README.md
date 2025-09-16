@@ -1,4 +1,4 @@
-### StayAwakeOneShot Beta(macOS menu bar app)
+### StayAwakeOneShot - Beta (macOS menu bar app)
 
 Adds a menu bar icon with an Arm/Disarm toggle. When Armed, the app prevents display sleep until the next user action (mouse move/click or key press), then Disarms and locks the screen.
 
